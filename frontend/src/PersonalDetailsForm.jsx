@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 
-const PersonalDetailsForm = ({ onBack }) => {
-  const [formData, setFormData] = useState({});
+const PersonalDetailsForm = ({ onBack, initialData = {}, onKasambahayYes }) => {
+  const [formData, setFormData] = useState(initialData);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -324,13 +325,32 @@ const PersonalDetailsForm = ({ onBack }) => {
           </label>
           <div className="flex gap-5">
             <label className="flex items-center gap-2">
-              <input type="radio" name="is_kasambahay" value="yes" onChange={handleChange} checked={formData.is_kasambahay === 'yes'} required /> Yes / Oo
+              <input
+                type="radio"
+                name="is_kasambahay"
+                value="yes"
+                onChange={(e) => {
+                  handleChange(e); // update local state
+                  onKasambahayYes(formData); // navigate to Kasambahay form
+                }}
+                checked={formData.is_kasambahay === 'yes'}
+                required
+              /> Yes / Oo
             </label>
             <label className="flex items-center gap-2">
-              <input type="radio" name="is_kasambahay" value="no" onChange={handleChange} checked={formData.is_kasambahay === 'no'} required /> No / Hindi
+              <input
+                type="radio"
+                name="is_kasambahay"
+                value="no"
+                onChange={handleChange} // just update state
+                checked={formData.is_kasambahay === 'no'}
+                required
+              /> No / Hindi
             </label>
           </div>
         </div>
+
+
 
         <h2 className="flex items-center gap-3 mb-6 text-xl font-semibold">
           ✅ Consent and Agreement

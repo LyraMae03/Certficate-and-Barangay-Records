@@ -13,25 +13,27 @@ const KasambahayRegistrationForm = ({ onBack }) => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      const response = await fetch('http://localhost:3001/api/kasambahay-registration', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-      const result = await response.json();
-      setMessage(result.message || 'Submitted successfully');
-    } catch (error) {
-      setMessage('Error submitting form');
-      console.error('Error:', error);
-    }
-    setLoading(false);
-  };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+  try {
+    const response = await fetch('http://localhost:3001/api/kasambahay-registration', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
+    });
+    const result = await response.json();
+    setMessage(result.message || 'Submitted successfully');
+    onSubmitComplete && onSubmitComplete(formData); // Return to Personal Form
+  } catch (error) {
+    setMessage('Error submitting form');
+    console.error('Error:', error);
+  }
+  setLoading(false);
+};
+
+
+  
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
